@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LearnFlow AI | Video Learning Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <nav class="site-nav">
+    <a class="brand" href="/">
+      <span class="brand-mark">LF</span>
+      <span>LearnFlow AI</span>
+    </a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#workflow">Workflow</a>
+      <a class="nav-cta" href="{{ url_for('dashboard') }}">Open App</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="hero-media" aria-hidden="true">
+        <div class="video-frame">
+          <div class="frame-top"><span></span><span></span><span></span></div>
+          <div class="frame-grid">
+            <div class="play-orbit"><span>AI</span></div>
+            <div class="note-strip"></div>
+            <div class="note-strip short"></div>
+            <div class="chapter-list">
+              <b>0:00</b><span>Introduction</span>
+              <b>4:18</b><span>Core concept</span>
+              <b>9:42</b><span>Quiz review</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-content">
+        <p class="eyebrow">AI-powered study workspace</p>
+        <h1>Turn Long Videos Into Smart Study Notes with AI</h1>
+        <p class="hero-copy">Upload lectures or paste YouTube links to generate transcripts, summaries, key points, timestamps, quizzes, and downloadable notes in one focused learning dashboard.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="{{ url_for('dashboard') }}">Get Started</a>
+          <a class="button ghost" href="{{ url_for('dashboard') }}#upload">Upload Video</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-band" id="features">
+      <div class="section-heading">
+        <p class="eyebrow">What it creates</p>
+        <h2>Everything a learner needs after watching</h2>
+      </div>
+      <div class="feature-grid">
+        <article><span>01</span><h3>AI Summaries</h3><p>Short, detailed, and bullet summaries built from transcript chunks.</p></article>
+        <article><span>02</span><h3>Smart Notes</h3><p>Structured study material with concepts, definitions, examples, and conclusions.</p></article>
+        <article><span>03</span><h3>Timestamp Navigation</h3><p>Clickable chapters jump directly to the matching moment in the player.</p></article>
+        <article><span>04</span><h3>Interactive Quiz</h3><p>Multiple choice practice with scoring, answers, and explanations.</p></article>
+        <article><span>05</span><h3>Downloadable PDFs</h3><p>Export polished study notes for revision and sharing.</p></article>
+        <article><span>06</span><h3>YouTube Support</h3><p>Paste a link and process educational videos through the same local pipeline.</p></article>
+      </div>
+    </section>
+
+    <section class="workflow-band" id="workflow">
+      <div class="section-heading">
+        <p class="eyebrow">How it works</p>
+        <h2>From video to revision pack</h2>
+      </div>
+      <div class="steps">
+        <div><b>1</b><h3>Upload video</h3><p>Use a local file or a YouTube URL.</p></div>
+        <div><b>2</b><h3>AI transcribes</h3><p>Whisper creates timestamped local transcripts.</p></div>
+        <div><b>3</b><h3>Generate notes</h3><p>Summaries, key points, and structured notes are produced.</p></div>
+        <div><b>4</b><h3>Learn faster</h3><p>Review timestamps, answer quizzes, and export notes.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>LearnFlow AI</strong>
+    <span>Flask · Whisper · FLAN-T5 · Hugging Face · ReportLab</span>
+    <span>© 2026 LearnFlow AI</span>
+  </footer>
+</body>
+</html>

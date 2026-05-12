@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | LearnFlow AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="dashboard-body">
+  <header class="app-header">
+    <a class="brand" href="/">
+      <span class="brand-mark">LF</span>
+      <span>LearnFlow AI</span>
+    </a>
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle theme">◐</button>
+      <a class="button ghost compact" href="/">Home</a>
+    </div>
+  </header>
+
+  <main class="dashboard-shell">
+    <section class="input-panel" id="upload">
+      <div>
+        <p class="eyebrow">Create learning material</p>
+        <h1>Process a lecture, tutorial, podcast, or class recording</h1>
+      </div>
+      <form id="processForm" class="source-form">
+        <div class="source-switch" role="tablist">
+          <button type="button" class="active" data-source="upload">Upload</button>
+          <button type="button" data-source="youtube">YouTube</button>
+        </div>
+        <input type="hidden" name="source_type" id="sourceType" value="upload">
+        <label class="drop-zone" id="dropZone">
+          <input type="file" name="video" id="videoInput" accept=".mp4,.mov,.avi,.mkv,video/*">
+          <span class="upload-icon">↥</span>
+          <strong>Drop a video or choose a file</strong>
+          <small>MP4, MOV, AVI, MKV supported</small>
+        </label>
+        <label class="url-field hidden" id="urlField">
+          <span>YouTube URL</span>
+          <input type="url" name="youtube_url" id="youtubeUrl" placeholder="https://www.youtube.com/watch?v=...">
+        </label>
+        <button class="button primary" type="submit">Generate Study Pack</button>
+      </form>
+    </section>
+
+    <section class="progress-panel hidden" id="progressPanel">
+      <div class="spinner"></div>
+      <div>
+        <h2 id="progressTitle">Uploading video...</h2>
+        <p id="progressText">Preparing your AI learning workspace.</p>
+      </div>
+    </section>
+
+    <section class="learning-grid">
+      <div class="left-column">
+        <div class="player-panel">
+          <div class="panel-title">
+            <div>
+              <p class="eyebrow">Video player</p>
+              <h2 id="videoTitle">Your lesson will appear here</h2>
+            </div>
+          </div>
+          <div class="player-wrap" id="playerWrap">
+            <div class="empty-state">
+              <strong>No video loaded</strong>
+              <span>Upload a file or paste a YouTube link to begin.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timestamp-panel">
+          <div class="panel-title">
+            <h2>Timestamp Navigator</h2>
+          </div>
+          <div class="timestamp-list" id="timestampList">
+            <button type="button" disabled><b>0:00</b><span>Awaiting transcript</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-column">
+        <div class="tabs" role="tablist">
+          <button class="active" data-tab="transcript">Transcript</button>
+          <button data-tab="summary">Summary</button>
+          <button data-tab="points">Key Points</button>
+          <button data-tab="notes">Notes</button>
+          <button data-tab="quiz">Quiz</button>
+        </div>
+
+        <div class="tab-panels">
+          <section class="tab-panel active" id="tab-transcript">
+            <div class="empty-state"><strong>Transcript</strong><span>Timestamped transcript text will appear after processing.</span></div>
+          </section>
+          <section class="tab-panel" id="tab-summary"></section>
+          <section class="tab-panel" id="tab-points"></section>
+          <section class="tab-panel" id="tab-notes"></section>
+          <section class="tab-panel" id="tab-quiz"></section>
+        </div>
+
+        <div class="download-row">
+          <a class="button ghost disabled" id="downloadPdf" href="#">Download PDF</a>
+          <a class="button ghost disabled" id="downloadTxt" href="#">Download TXT</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
